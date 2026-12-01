@@ -4,7 +4,7 @@ Mi copia personal de las **Crafting Apps de ArtCraft** para modificarlas a mi gu
 
 > ⚠️ Son apps en **fase alfa**: pueden fallar o perder datos. Trabaja siempre con copias de tus archivos (la carpeta `pruebas/` está ignorada por git).
 
-Más contexto sobre el proyecto, las licencias y la seguridad en **[docs/artcraft.md](docs/artcraft.md)**.
+Ficha de cada app (funciones, formatos y estado): **[docs/apps.md](docs/apps.md)**. Contexto sobre el proyecto, las licencias y la seguridad: **[docs/artcraft.md](docs/artcraft.md)**.
 
 ## Las apps (17)
 
