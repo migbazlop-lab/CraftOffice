@@ -1,0 +1,20 @@
+# Secretos y claves de API: nunca al repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Compilación de Rust
+target/
+**/target/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Archivos de prueba personales (trabaja siempre con copias)
+pruebas/
