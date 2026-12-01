@@ -8,6 +8,7 @@
 > - **Faltaba WordCraft**, el procesador de textos (equivalente a Word).
 > - **Número de apps:** hoy hay unas **19** apps `*craft`, no 16–17.
 > - **Excepción de marca:** el nombre, el logotipo y la marca *ArtCraft* **no** tienen licencia libre (ver §3).
+> - **No todo es MIT/Apache:** TokenCraft usa AGPL-3.0.
 > - **Los sonidos de Nintendo** están en el repositorio de **ArtCraft Studio** (`storytold/artcraft`), no en las Crafting Apps. Ese repositorio también incluye *memes* de terceros.
 
 ---
@@ -78,7 +79,8 @@ Es un proyecto muy reciente. WordCraft y GridCraft se declaran en **fase alfa** 
 
 1. **Marca ArtCraft.** El nombre, la marca y los logotipos de `docs/brand/` son marcas registradas del ArtCraft Team. No son libres ni están cubiertos por MIT/Apache (`docs/brand/LICENSE-brand.txt`). Solo pueden usarse sin modificar y para identificar la app original. **Si publicas una versión modificada, ponle otro nombre y otro logotipo.**
 2. **Material de terceros.** Las fuentes (OFL-1.1), los iconos Lucide (ISC/MIT), los diccionarios, etc. tienen sus propias licencias, listadas en `NOTICE` y `ATTRIBUTION.md`. Todas son libres, pero hay que conservar sus avisos.
-3. **ArtCraft Studio** (no las Crafting Apps) incluye sonidos de juegos de Nintendo y *memes* que **no** son libres. El propio proyecto dice que los irá retirando. Para uso personal no afecta; si algún día lo compartes, quítalos.
+3. **TokenCraft** (`storytold/tokencraft`), la pasarela de proveedores de IA, es la única con licencia **AGPL-3.0**. Para uso personal no cambia nada. Pero si publicas una versión modificada, o la ofreces como servicio en red, tienes que compartir su código fuente. No está incluida en este repositorio.
+4. **ArtCraft Studio** (no las Crafting Apps) incluye sonidos de juegos de Nintendo y *memes* que **no** son libres. El propio proyecto dice que los irá retirando. Para uso personal no afecta; si algún día lo compartes, quítalos.
 
 *No es asesoramiento legal, pero el caso es sencillo.*
 

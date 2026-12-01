@@ -1,22 +1,54 @@
 # CraftOffice
 
-Mi versión personal de las apps de ofimática de **ArtCraft** (las *Crafting Apps*): software libre escrito en Rust, nativo y sin telemetría.
-
-| Carpeta | App | Equivalente | Original |
-|---|---|---|---|
-| `apps/wordcraft` | WordCraft | Word | [storytold/wordcraft](https://github.com/storytold/wordcraft) |
-| `apps/gridcraft` | GridCraft | Excel | [storytold/gridcraft](https://github.com/storytold/gridcraft) |
-| `apps/deckcraft` | DeckCraft | PowerPoint | [storytold/deckcraft](https://github.com/storytold/deckcraft) |
+Mi copia personal de las **Crafting Apps de ArtCraft** para modificarlas a mi gusto. Son software libre escrito desde cero en Rust, nativo (sin Electron), local y sin telemetría.
 
 > ⚠️ Son apps en **fase alfa**: pueden fallar o perder datos. Trabaja siempre con copias de tus archivos (la carpeta `pruebas/` está ignorada por git).
 
 Más contexto sobre el proyecto, las licencias y la seguridad en **[docs/artcraft.md](docs/artcraft.md)**.
 
+## Las apps (17)
+
+| Carpeta | Para qué sirve | Equivalente aproximado |
+|---|---|---|
+| **Ofimática** | | |
+| `apps/wordcraft` | Procesador de textos | Word |
+| `apps/gridcraft` | Hoja de cálculo | Excel |
+| `apps/deckcraft` | Presentaciones | PowerPoint |
+| `apps/pdfcraft` | Lector y editor de PDF | Acrobat |
+| **Imagen y diseño** | | |
+| `apps/photocraft` | Editor de fotos por capas | Photoshop |
+| `apps/lightcraft` | Revelado no destructivo | Lightroom |
+| `apps/vectorcraft` | Dibujo vectorial | Illustrator |
+| `apps/designcraft` | Maquetación de páginas | InDesign |
+| `apps/figcraft` | Diseño de interfaces y prototipos | Figma |
+| **Vídeo, animación y audio** | | |
+| `apps/filmcraft` | Editor de vídeo no lineal | Premiere |
+| `apps/effectcraft` | Motion graphics y composición | After Effects |
+| `apps/anicraft` | Animación 2D | Animate / Toon Boom |
+| `apps/soundcraft` | Estación de audio digital (DAW) | Audition / Logic |
+| **3D, técnico y fabricación** | | |
+| `apps/cadcraft` | Dibujo técnico y CAD | AutoCAD |
+| `apps/texturecraft` | Pintura de texturas 3D | Substance Painter |
+| `apps/materialcraft` | Materiales procedurales con nodos | Substance Designer |
+| `apps/stencilcraft` | Preparación de cortes (láser, vinilo, cuchilla) | Silhouette Studio — *muy temprana* |
+
+Todas proceden de [github.com/storytold](https://github.com/storytold) y tienen licencia **MIT o Apache-2.0**.
+
+### Lo que no está incluido (y por qué)
+
+| Repositorio | Qué es | Motivo |
+|---|---|---|
+| `storytold/artcraft` | ArtCraft Studio (IA para imagen y vídeo) | Ocupa ~1,3 GB e incluye sonidos de Nintendo y *memes* que no son libres |
+| `storytold/tokencraft` | Pasarela de servidor para proveedores de IA | No es una app de escritorio y su licencia es **AGPL-3.0** |
+| `storytold/autocraft` | Herramienta para mantener repositorios de GitHub con IA | No es una app creativa |
+
+Si las quieres, se pueden añadir igual que el resto (ver *Añadir otra app*).
+
 ## Estructura
 
 ```
 CraftOffice/
-├── apps/                    # Código de las apps (git subtree de storytold/*)
+├── apps/<app>/              # Código de cada app (git subtree de storytold/<app>)
 ├── docs/artcraft.md         # Qué es ArtCraft, licencias y precauciones
 ├── scripts/actualizar-apps.sh
 ├── MODIFICACIONES.md        # Registro de los cambios que hagas en apps/
@@ -26,39 +58,38 @@ CraftOffice/
 
 ## Compilar y ejecutar
 
-Necesitas Rust **1.95 o posterior** (<https://rustup.rs>). En Linux hacen falta además las bibliotecas de desarrollo de ventanas/GPU (en Debian/Ubuntu: `libxkbcommon-dev libwayland-dev libgtk-3-dev`).
+Necesitas Rust **1.95 o posterior** (<https://rustup.rs>). En Linux hacen falta además las bibliotecas de desarrollo de ventanas y GPU (en Debian/Ubuntu: `libxkbcommon-dev libwayland-dev libgtk-3-dev`).
 
 Cada app es un *workspace* de Cargo independiente:
 
 ```bash
-cd apps/wordcraft          # o gridcraft / deckcraft
-cargo run --release -p wordcraft        # app de escritorio
-cargo run --release -p wordcraft-cli -- --help   # línea de comandos
+cd apps/wordcraft
+cargo run --release -p wordcraft                  # app de escritorio
+cargo run --release -p wordcraft-cli -- --help    # línea de comandos
 ```
 
-La primera compilación tarda varios minutos. Las instrucciones completas (versión web, fuentes, diccionarios) están en el `README.md` de cada app.
+Lo mismo vale para las demás cambiando el nombre. La excepción es AniCraft, que se lanza solo con `cargo run --release` dentro de `apps/anicraft`. La primera compilación de cada app tarda varios minutos y su carpeta `target/` puede ocupar varios GB. Las instrucciones completas (versión web, fuentes, diccionarios) están en el `README.md` de cada app.
 
 ## Traer actualizaciones del original
 
-Las apps están integradas con `git subtree --squash`, así que puedes modificarlas libremente y seguir recibiendo las novedades:
+Las apps están integradas con `git subtree --squash`: puedes modificarlas libremente y seguir recibiendo las novedades.
 
 ```bash
-git commit -am "Mis cambios"          # el árbol tiene que estar limpio
-scripts/actualizar-apps.sh             # todas
-scripts/actualizar-apps.sh gridcraft   # solo una
+git commit -am "Mis cambios"                 # el árbol tiene que estar limpio
+scripts/actualizar-apps.sh                    # todas
+scripts/actualizar-apps.sh gridcraft cadcraft # solo esas
 ```
 
-Si un cambio tuyo choca con uno del original, git marcará el conflicto para que lo resuelvas.
+El script solo descarga el último commit de cada app, no todo su historial. Si un cambio tuyo choca con uno del original, git marcará el conflicto para que lo resuelvas.
 
 ## Añadir otra app
 
-Por ejemplo, CADCraft:
-
 ```bash
-git subtree add --prefix=apps/cadcraft https://github.com/storytold/cadcraft.git main --squash
+git fetch --depth 1 https://github.com/storytold/<app>.git main
+git subtree add --prefix=apps/<app> FETCH_HEAD --squash
 ```
 
-y añade `cadcraft` a la lista de `scripts/actualizar-apps.sh`.
+El script de actualización la detectará automáticamente.
 
 ## Licencia
 
